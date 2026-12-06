@@ -33,7 +33,7 @@ nav {
 }
 .nav-brand {
   display: flex; align-items: center; gap: 10px; text-decoration: none;
-  font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
   color: var(--light); transition: color 0.25s;
 }
 .nav-brand:hover { color: var(--mid); }
@@ -50,7 +50,7 @@ nav {
 a.nav-brand:hover .monogram, a.nav-brand:focus-visible .monogram { transform: rotate(90deg); }
 a.nav-brand:hover .monogram i, a.nav-brand:focus-visible .monogram i { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) { .monogram, .monogram i { transition: none; } }
-.back { font-size: 13.5px; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+.back { display: inline-block; padding-block: 6px; margin-block: -6px; font-size: 13.5px; color: var(--mid); text-decoration: none; transition: color 0.2s; }
 .back:hover { color: var(--ink); }
 
 /* ---------- page frame: sticky rail + column ---------- */
@@ -80,7 +80,7 @@ a.nav-brand:hover .monogram i, a.nav-brand:focus-visible .monogram i { transform
 
 /* ---------- hero ---------- */
 .eyebrow {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
   color: var(--light); margin-bottom: 18px;
 }
 .eyebrow b { color: var(--mid); font-weight: 600; }
@@ -156,6 +156,11 @@ figcaption {
   margin-top: 11px; font-family: 'Patrick Hand', cursive; font-size: 16px; color: var(--mid);
 }
 figure.bleed figcaption { padding-inline: clamp(10px, 4vw, 60px); }
+/* on laptop widths the right gutter is narrower than the bleed, so the figure would run off the screen */
+@media (min-width: 901px) and (max-width: 1260px) {
+  figure.bleed { margin-right: -8px; }
+  figure.bleed figcaption { padding-right: 8px; }
+}
 
 /* ---------- numbered process (a real sequence) ---------- */
 .steps { counter-reset: s; display: flex; flex-direction: column; gap: 2px; margin-top: 26px; }
@@ -176,7 +181,7 @@ figure.bleed figcaption { padding-inline: clamp(10px, 4vw, 60px); }
 .ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 26px; }
 .ba > div { padding: 18px 20px; border-radius: 12px; border: 1px solid var(--rule); background: var(--surface); }
 .ba .tag {
-  display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em;
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
   margin-bottom: 10px; color: var(--light);
 }
 .ba .after .tag { color: var(--accent); }
@@ -207,7 +212,7 @@ figure.bleed figcaption { padding-inline: clamp(10px, 4vw, 60px); }
   transition: color 0.25s;
 }
 .next a:hover { color: var(--accent); }
-.next .lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--light); }
+.next .lbl { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; color: var(--light); }
 
 /* ---------- draft marker ---------- */
 .draft {
@@ -252,14 +257,14 @@ figure a.zoom:hover img { transform: scale(1.015); }
   background: color-mix(in srgb, var(--tint) 55%, #fff);
   font-size: 14.5px; font-weight: 300; line-height: 1.65; color: #4a4452; max-width: 62ch;
 }
-.hm .lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
+.hm .lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
 .hm b { font-weight: 500; color: var(--ink); }
 
 /* ---- decision record ---- */
 .decision { margin: 26px 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 .decision > div { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 14px; padding: 13px 18px; border-top: 1px solid var(--rule); font-size: 14.5px; }
 .decision > div:first-child { border-top: 0; background: var(--tint); }
-.decision em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); padding-top: 3px; }
+.decision em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); padding-top: 3px; }
 .decision p { font-size: 14.5px; margin: 0; }
 @media (max-width: 560px) { .decision > div { grid-template-columns: 1fr; gap: 4px; } }
 
@@ -274,7 +279,7 @@ figure a.zoom:hover img { transform: scale(1.015); }
 .lb .cap { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-family: 'Patrick Hand', cursive; font-size: 18.5px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.6); text-align: center; max-width: 80vw; pointer-events: none; }
 .lb .x { position: absolute; top: 14px; right: 18px; border: 0; background: rgba(255,255,255,0.12); color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
 .lb .x:hover { background: rgba(255,255,255,0.24); }
-.lb .hint { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 11.5px; letter-spacing: 0.05em; color: rgba(255,255,255,0.6); pointer-events: none; }
+.lb .hint { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.05em; color: rgba(255,255,255,0.75); pointer-events: none; }
 
 /* ---- compare slider ---- */
 .compare { position: relative; width: 100%; border-radius: 10px; overflow: hidden; user-select: none; touch-action: pan-y; aspect-ratio: var(--ar, 1400 / 569); background: #eee; }
@@ -282,7 +287,7 @@ figure a.zoom:hover img { transform: scale(1.015); }
 .compare .top { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
 .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.18); transform: translateX(-1px); pointer-events: none; }
 .compare .knob { position: absolute; top: 50%; left: var(--x, 50%); transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.28); display: grid; place-items: center; font-size: 13px; color: var(--ink); pointer-events: none; letter-spacing: -1px; }
-.compare .lab { position: absolute; top: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); color: var(--ink); pointer-events: none; }
+.compare .lab { position: absolute; top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); color: var(--ink); pointer-events: none; }
 .compare .lab.l { left: 12px; } .compare .lab.r { right: 12px; color: var(--accent); }
 .compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
 .compare input[type=range]:focus-visible ~ .knob { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -355,7 +360,7 @@ figure a.zoom:hover img { transform: scale(1.015); }
 }
 .facts > div { padding: 22px 22px 22px 0; }
 .facts > div + div { padding-left: 22px; border-left: 1px solid var(--rule); }
-.facts em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; color: var(--light); margin-bottom: 9px; }
+.facts em { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; color: var(--light); margin-bottom: 9px; }
 .facts b { display: block; font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--ink); }
 .facts b small { display: block; font-size: 13px; color: var(--mid); }
 .standfirst {

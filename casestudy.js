@@ -345,9 +345,16 @@ document.querySelectorAll('.rail a[href^="#"]').forEach(a => a.addEventListener(
     const pins = [...h.querySelectorAll('.pin')];
     const tips = [...h.querySelectorAll('.tip')];
     tips.forEach((t, i) => { const p = pins[i]; if (!p) return; t.style.setProperty('--x', p.style.getPropertyValue('--x')); t.style.setProperty('--y', p.style.getPropertyValue('--y')); });
+    // keep an open note inside the screen on narrow widths
+    const fit = t => {
+      t.style.marginLeft = '0px';
+      const r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+      const d = r.left < 12 ? 12 - r.left : (r.right > vw - 12 ? vw - 12 - r.right : 0);
+      t.style.marginLeft = d + 'px';
+    };
     const show = i => {
       pins.forEach((p, j) => p.classList.toggle('open', j === i));
-      tips.forEach((t, j) => t.classList.toggle('show', j === i));
+      tips.forEach((t, j) => { t.classList.toggle('show', j === i); if (j === i) fit(t); });
     };
     pins.forEach((p, i) => {
       p.addEventListener('click', e => { e.preventDefault(); show(i); });

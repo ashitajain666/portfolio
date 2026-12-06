@@ -117,6 +117,7 @@
     padding: 0;
   }
   .nav-links a {
+    display: inline-block; padding-block: 6px; margin-block: -6px;
     font-size: 15px;
     color: var(--ink);
     text-decoration: none;
@@ -329,7 +330,7 @@
   }
   .proj-impact i {
     font-style: normal;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.05em;
     color: var(--light);
@@ -1661,7 +1662,7 @@
     nav { margin-inline: -16px; padding-inline: 16px; padding-block: 14px; }
     .nav-links { gap: 17px; }
     .nav-links a { font-size: 13.5px; }
-    .nav-brand { font-size: 10.5px; letter-spacing: 0.14em; }
+    .nav-brand { font-size: 12px; letter-spacing: 0.1em; }
 
     .hero-right { padding-bottom: 40px; }
     .crossword-area { margin-inline: auto; }
@@ -1790,7 +1791,8 @@
   .sxdraw .c { stroke: #c9c2ba; stroke-width: 0.9; opacity: 0.8; }
 
   /* the claim */
-  .sxmid { text-align: left; }
+  .sxmid { text-align: left; min-width: 0; }
+  .sxstack, .sxcode { min-width: 0; max-width: 100%; }
   .sxmid h2 {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 400;
@@ -1858,11 +1860,13 @@
     margin: 0;
     padding: 12px 15px 16px;
     font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.72;
     color: #e6e8ee;
     overflow-x: auto;
+    white-space: pre-wrap;
   }
+
   .sxcode .k { color: #8d95a3; }
   .sxcode .v, .sxcode .n { color: #cfd4dd; }
   .sxcode .s { color: #f4f5f8; }
@@ -1871,6 +1875,7 @@
   .sxstack { position: relative; transform: rotate(-0.9deg); }
   .sxcode { position: relative; z-index: 2; }
   .sxstack:focus { outline: none; }
+  .sxstack:focus-visible { outline: 2px solid #5b4fb8; outline-offset: 6px; }
   .sxlayers {
     position: absolute;
     left: 15%; right: -11%;
@@ -1953,7 +1958,7 @@
   .sxly .g { display: grid; grid-template-columns: repeat(2, 8px); grid-auto-rows: 8px; gap: 3px; }
   .sxly .g i { background: #cfc9d0; border-radius: 1.5px; }
   .sxly .g i:nth-child(2), .sxly .g i:nth-child(3) { background: #e8e4e7; }
-  .sxly .aa { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; color: #b0aab5; line-height: 1; }
+  .sxly .aa { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; color: var(--light); line-height: 1; }
   .sxly .rules { display: grid; gap: 3px; width: 26px; }
   .sxly .rules i { height: 3px; border-radius: 2px; background: #e2dcdf; }
   .sxly .rules i:nth-child(2) { width: 68%; }
@@ -2193,7 +2198,7 @@
     .ftr-bar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 10px; padding-bottom: 26px; font-size: 13px; color: var(--mid); }
   @media (max-width: 620px) { .ftr-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 22px; } }
   .ftr-bar .thanks { font-family: var(--hand); font-size: 19px; color: var(--pur); }
-  .ftr-bar .up { color: var(--mid); text-decoration: none; }
+  .ftr-bar .up { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--mid); text-decoration: none; }
   .ftr-bar .up:hover { color: var(--ink); }
 
 
@@ -2259,6 +2264,8 @@
 
   .skip { position: absolute; left: 16px; top: -48px; z-index: 100; padding: 8px 14px; background: #34303a; color: #fff; font-size: 14px; text-decoration: none; }
   .skip:focus { top: 12px; outline: 2px solid #5b4fb8; outline-offset: 2px; }
+  /* smallest phones: the logo alone in the menu, the name is the page title right below */
+  @media (max-width: 380px) { .nav-brand .nb-name { display: none; } .nav-links { gap: 16px; } }
 </style>
 </head>
 <body>
@@ -2269,7 +2276,7 @@
     <div class="monogram" aria-hidden="true">
       <i>A</i><i class="fill"></i><i class="fill"></i><i>J</i>
     </div>
-    Ashita Jain
+    <span class="nb-name">Ashita Jain</span>
   </a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
@@ -2514,11 +2521,11 @@
       </figure>
       <span class="sxhint">The system behind it</span>
       <div class="sxlayers" aria-hidden="true">
-        <div class="sxly" style="--i:0"><em>01</em><b>Components</b><span class="mini"><span class="cell">A</span><span class="cell">J</span></span></div>
-        <div class="sxly" style="--i:1"><em>02</em><b>Spacing</b><span class="mini"><span class="g"><i></i><i></i><i></i><i></i></span></span></div>
-        <div class="sxly" style="--i:2"><em>03</em><b>Typography</b><span class="mini"><span class="aa">Aa</span><span class="rules"><i></i><i></i></span></span></div>
-        <div class="sxly" style="--i:3"><em>04</em><b>Patterns</b><span class="mini"><span class="btn f"></span><span class="btn"></span><span class="btn o"></span></span></div>
-        <div class="sxly" style="--i:4"><em>05</em><b>Edge cases</b><span class="mini"><svg viewBox="0 0 16 16"><path d="M8 2.5 L14.5 13.5 H1.5 Z"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.8 a6.2 6.2 0 1 1 -4.4 1.8"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5.9 5.9 L10.1 10.1 M10.1 5.9 L5.9 10.1"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.7 V4.8 M4.9 6.6 H11.1 M8 6.6 V9.2 M8 9.2 L6.3 11.8 M8 9.2 L9.7 11.8"/></svg></span></div>
+        <div class="sxly" style="--i:0"><em>01</em><b>Components</b><span class="mini" aria-hidden="true"><span class="cell">A</span><span class="cell">J</span></span></div>
+        <div class="sxly" style="--i:1"><em>02</em><b>Spacing</b><span class="mini" aria-hidden="true"><span class="g"><i></i><i></i><i></i><i></i></span></span></div>
+        <div class="sxly" style="--i:2"><em>03</em><b>Typography</b><span class="mini" aria-hidden="true"><span class="aa">Aa</span><span class="rules"><i></i><i></i></span></span></div>
+        <div class="sxly" style="--i:3"><em>04</em><b>Patterns</b><span class="mini" aria-hidden="true"><span class="btn f"></span><span class="btn"></span><span class="btn o"></span></span></div>
+        <div class="sxly" style="--i:4"><em>05</em><b>Edge cases</b><span class="mini" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5 L14.5 13.5 H1.5 Z"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.8 a6.2 6.2 0 1 1 -4.4 1.8"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5.9 5.9 L10.1 10.1 M10.1 5.9 L5.9 10.1"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.7 V4.8 M4.9 6.6 H11.1 M8 6.6 V9.2 M8 9.2 L6.3 11.8 M8 9.2 L9.7 11.8"/></svg></span></div>
       </div>
     </div>
   </div>
