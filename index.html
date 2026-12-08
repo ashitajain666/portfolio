@@ -842,6 +842,9 @@
   /* The case studies stack like sheets of paper. Script moves each card so it
      pins a little lower than the one before, and the card underneath sinks back
      as the next one slides over it. */
+  /* set per frame by script; not inherited, so a change restyles only the element that uses it */
+  @property --q { syntax: '<number>'; inherits: false; initial-value: 0; }
+  @property --t { syntax: '<number>'; inherits: false; initial-value: 0; }
   .projects .proj { position: relative; transform-origin: 50% 0; will-change: transform; }
   .projects.framed .proj { transition: transform .16s linear; }
   .projects .proj::after {
@@ -3912,13 +3915,17 @@ document.getElementById('brandTop')?.addEventListener('click', e => { e.preventD
     });
     cards.forEach((c, k) => {
       const g = geo.cards[k], n = geo.cards[k + 1], top = g.top + offs[k];
+      const v = c._vis || (c._vis = c.querySelector('.proj-visual'));
       let q = 0;
       if (n && offs[k] > 0) q = clamp((top + g.h - (n.top + offs[k + 1])) / (g.h * 0.8));
       const t = clamp((top - vp.top - vp.height * 0.22) / (vp.height * 0.62));
-      c.style.transform = offs[k] ? 'translateY(' + offs[k].toFixed(1) + 'px) scale(' + (1 - q * 0.055).toFixed(4) + ')' : '';
+      // only write what changed: each write costs a style pass for the card
+      const tf = offs[k] ? 'translate3d(0,' + Math.round(offs[k]) + 'px,0)' : '';
+      if (tf !== c._tf) { c._tf = tf; c.style.transform = tf; }
       c._vtop = top; c._h = g.h;
-      c.style.setProperty('--q', q.toFixed(3));
-      c.style.setProperty('--t', t.toFixed(3));
+      const qs = q.toFixed(3), ts = t.toFixed(3);
+      if (qs !== c._qs) { c._qs = qs; c.style.setProperty('--q', qs); }
+      if (v && ts !== c._ts) { c._ts = ts; v.style.setProperty('--t', ts); }
       if (on) {
         // from the card being a third of the way up the screen to the end of its hold
         const from = g.top - vp.height * 0.66, to = g.top - sticks[k] + hold * 0.85;
