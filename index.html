@@ -3872,7 +3872,7 @@ document.getElementById('brandTop')?.addEventListener('click', e => { e.preventD
   const CAP = { review: 14000, midigi: 8000 };
   let geo = null, hold = 0, on = false;
   const measure = () => {
-    on = document.documentElement.clientWidth >= 600;
+    on = false;   // no hold: cards scroll past at the reader's pace and each mock plays on its own (was: hold on screens 600px and wider)
     hold = on ? Math.round(Math.max(520, Math.min(1000, VP.height * 0.95))) : 0;
     list.style.gap = on ? hold + 'px' : '';
     list.style.paddingBottom = on ? Math.round(hold * 0.6) + 'px' : '';
